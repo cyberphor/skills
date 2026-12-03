@@ -1,6 +1,11 @@
 # Changelog
 
-## 0.1.9
+## 0.1.10
+### Changed
+* Set the author metadata to Victor Fernandez III across all skills and kept Matt Pocock’s original credit in `domain-modeling`
+* Added release link instructions to `write-changelog` and placed the Keep a Changelog 1.1.0 link in `references/format.md`
+
+## [0.1.9] - 2026-11-18
 ### Added
 * Added the `domain-modeling` skill for developing domain terminology, glossaries, and architecture decision records
 
@@ -90,6 +95,7 @@
 ### Added
 - Added `write-go` skill
 
+[0.1.9]: https://github.com/cyberphor/skills/releases/tag/0.1.9
 [0.1.8]: https://github.com/cyberphor/skills/releases/tag/0.1.8
 [0.1.7]: https://github.com/cyberphor/skills/releases/tag/0.1.7
 [0.1.6]: https://github.com/cyberphor/skills/releases/tag/0.1.6
