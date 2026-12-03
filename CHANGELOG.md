@@ -1,6 +1,9 @@
 # Changelog
 
 ## 0.1.10
+### Added
+* Added the `fix-wsl-port-forwarding` skill for restoring Windows localhost access to services in WSL
+
 ### Changed
 * Set the author metadata to Victor Fernandez III across all skills and kept Matt Pocock’s original credit in `domain-modeling`
 * Added release link instructions to `write-changelog` and placed the Keep a Changelog 1.1.0 link in `references/format.md`
