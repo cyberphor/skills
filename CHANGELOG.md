@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.10
+## [0.1.10]
 ### Added
 * Added the `fix-wsl-port-forwarding` skill for restoring Windows localhost access to services in WSL
 * Added the `fix-vscode-web-access` skill for opening a local VS Code workspace in a browser
@@ -101,6 +101,7 @@
 ### Added
 - Added `write-go` skill
 
+[0.1.10]: https://github.com/cyberphor/skills/releases/tag/0.1.10
 [0.1.9]: https://github.com/cyberphor/skills/releases/tag/0.1.9
 [0.1.8]: https://github.com/cyberphor/skills/releases/tag/0.1.8
 [0.1.7]: https://github.com/cyberphor/skills/releases/tag/0.1.7
