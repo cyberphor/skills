@@ -3,31 +3,31 @@
 ## Structure
 
 ```md
-# {Context Name}
+# Glossary
 
-{One or two sentence description of what this context is and why it exists.}
+## Customer
 
-## Language
+A person or organization that places [orders](#order).
 
-**Order**:
-{A one or two sentence description of the term}
-_Avoid_: Purchase, transaction
+## Invoice
 
-**Invoice**:
-A request for payment sent to a customer after delivery.
-_Avoid_: Bill, payment request
+A request for payment sent to a [customer](#customer) after delivery.
 
-**Customer**:
-A person or organization that places orders.
-_Avoid_: Client, buyer, account
+## Order
+
+A purchase request from a [customer](#customer). Each order contains one or more [order lines](#order-line).
+
+## Order line
+
+An item and its quantity on an [order](#order).
 ```
 
 ## Rules
 
-- **Be opinionated.** When multiple words exist for the same concept, pick the best one and list the others under `_Avoid_`.
-- **Keep definitions tight.** One or two sentences max. Define what it IS, not what it does.
-- **Only include terms specific to this project's context.** General programming concepts (timeouts, error types, utility patterns) don't belong even if the project uses them extensively. Before adding a term, ask: is this a concept unique to this context, or a general programming concept? Only the former belongs.
-- **Group terms under subheadings** when natural clusters emerge. If all terms belong to a single cohesive area, a flat list is fine.
+* Choose one canonical term for each concept in the project's domain.
+* Use `# Glossary` as the title, followed by an alphabetical sequence of `##` term headings in sentence case.
+* Put one short paragraph below each term heading.
+* Link related glossary terms to their headings with Markdown anchor links, such as `[order line](#order-line)`.
 
 ## Single vs multi-context repos
 

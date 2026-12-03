@@ -23,6 +23,7 @@ metadata:
 
 * Start the body with a grammatically natural "How to" header that expands the skill name. Restore articles, prepositions, and type words such as `app` when they make the title natural, even though identifiers omit them. For example, use `# How to Write an Agent Skill` for the `write-agent-skill` skill.
 * If there is a specification relevant to the skill, use it to inform how the skill's body content is organized. For example, the sections in the `write-markdown-text` skill were chosen based on the sections in [the original specification for Markdown](https://daringfireball.net/projects/markdown/syntax). The sections in the `write-python-code` skill were chosen based on the sections in [the Python standard library reference manual](https://docs.python.org/3/library/index.html).
+* Use fenced code blocks in skills and their Markdown references. Start both fences at the left margin, outside lists. Preserve the indentation required by the code itself.
 
 ## Progressive Disclosure
 

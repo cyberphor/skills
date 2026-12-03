@@ -3,10 +3,13 @@
 ## 0.1.10
 ### Added
 * Added the `fix-wsl-port-forwarding` skill for restoring Windows localhost access to services in WSL
+* Added the `fix-vscode-web-access` skill for opening a local VS Code workspace in a browser
 
 ### Changed
 * Set the author metadata to Victor Fernandez III across all skills and kept Matt Pocock’s original credit in `domain-modeling`
 * Added release link instructions to `write-changelog` and placed the Keep a Changelog 1.1.0 link in `references/format.md`
+* Updated `write-agent-skill` to require unindented code fences in skills and their Markdown references
+* Updated `domain-modeling` to follow Finch’s glossary format and moved the format guide into `references/`
 
 ## [0.1.9] - 2026-11-18
 ### Added
