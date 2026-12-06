@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.11
+### Added
+* Added the `keep-a-glossary` skill for resolving domain terms and maintaining glossaries across repository contexts
+
+### Removed
+* Removed the `domain-modeling` skill
+
 ## [0.1.10]
 ### Added
 * Added the `fix-wsl-port-forwarding` skill for restoring Windows localhost access to services in WSL
