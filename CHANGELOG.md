@@ -3,6 +3,16 @@
 ## 0.1.11
 ### Added
 * Added the `keep-a-glossary` skill for resolving domain terms and maintaining glossaries across repository contexts
+* Added a script to `keep-a-glossary` that inserts terms into `GLOSSARY.md` in alphabetical order
+* Added the `vics-glossary` skill with Vic's personal definitions in alphabetical order and cross-references between terms, including OSCAL terms
+* Added Markdown generators and three worked examples for each of `enumerate-aggregates`, `enumerate-principles`, and `enumerate-state-machines`
+* Added definitions for aggregates and state machines
+* Added a process for testing proposed first principles with the user before recording them
+
+### Changed
+* Renamed `write-agent-skill` to `make-an-agent-skill` and allowed skill names to start with other action verbs
+* Required three examples when creating a skill with `make-an-agent-skill` and documented when to use `references/` and `assets/`
+* Standardized Python script filenames on underscores
 
 ### Removed
 * Removed the `domain-modeling` skill

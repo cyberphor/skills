@@ -1,15 +1,15 @@
 ---
-name: write-agent-skill
+name: make-an-agent-skill
 description: Writes or updates agent skills. Use when asked to create or update an agent skill.
 metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write an Agent Skill
+# How to Make an Agent Skill
 
 ## Frontmatter
 
-* Use either `fix`, `read`, or `write` as the skill name prefix.
+* Start the skill name with a verb that describes the action.
 * Use the `fix` prefix for skills that involve resolving a problem.
 * Use the `read` prefix for skills that involves reading and summarizing text.
 * Use the `write` prefix for skills involve creating and/or updating text.
@@ -21,9 +21,10 @@ metadata:
 
 ## Body Content
 
-* Start the body with a grammatically natural "How to" header that expands the skill name. Restore articles, prepositions, and type words such as `app` when they make the title natural, even though identifiers omit them. For example, use `# How to Write an Agent Skill` for the `write-agent-skill` skill.
+* Start the body with a grammatically natural "How to" header that expands the skill name. Restore any omitted articles, prepositions, and type words that make the title natural. For example, use `# How to Make an Agent Skill` for `make-an-agent-skill`.
 * If there is a specification relevant to the skill, use it to inform how the skill's body content is organized. For example, the sections in the `write-markdown-text` skill were chosen based on the sections in [the original specification for Markdown](https://daringfireball.net/projects/markdown/syntax). The sections in the `write-python-code` skill were chosen based on the sections in [the Python standard library reference manual](https://docs.python.org/3/library/index.html).
 * Use fenced code blocks in skills and their Markdown references. Start both fences at the left margin, outside lists. Preserve the indentation required by the code itself.
+* Include three examples that show how to apply the skill.
 
 ## Progressive Disclosure
 
@@ -33,15 +34,14 @@ metadata:
 
 **References**  
 
-The `reference` directory is for providing examples or additional details. 
+Use `references/` for worked examples and additional guidance.
 
-* When relevant, include a `reference` directory with at least one example of a topic mentioned in the skill.  
 * Prefix files that contain an example with `example-`. 
 * Use one file per example instead of one file for all examples. For example, if the skill involves writing code in Go, include one file for loops, one file for channels, etc. 
 
 **Assets**  
 
-The `assets` directory is for providing images, templates, configuration files, etc. that should be used to execute the skill. 
+Use `assets/` for files the skill uses or copies, such as images, templates, and configuration files.
 
 * When relevant, include an `assets` directory for templates mentioned in the skill. 
 * Prefix files that contain a template with `template-`. 
@@ -49,8 +49,6 @@ The `assets` directory is for providing images, templates, configuration files, 
 **Scripts**  
 
 The `scripts` directory is for providing scripts agents will run to execute the skill. 
-
-* Avoid including a `scripts` directory unless told otherwise. 
 
 ## Validation
 
