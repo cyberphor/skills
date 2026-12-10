@@ -5,5 +5,4 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Use Vic's Glossary
-1. Review [Vic's glossary](references/GLOSSARY.md).
+1. Check [Vic's glossary](references/GLOSSARY.md) for the term, acronym, or concept.
