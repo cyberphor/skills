@@ -1,0 +1,20 @@
+[project]
+site_name = "Project Documentation"
+docs_dir = "content"
+site_dir = "public"
+use_directory_urls = true
+nav = [
+  { Home = "index.md" },
+  { "User Guide" = [
+    "user-guide/index.md",
+    { "Getting Started" = "user-guide/getting-started.md" },
+  ] },
+  { "Developer Guide" = [
+    "developer-guide/index.md",
+    { "Getting Started" = "developer-guide/getting-started.md" },
+  ] },
+]
+
+[project.theme]
+variant = "modern"
+features = ["navigation.indexes", "content.code.copy"]

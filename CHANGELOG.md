@@ -15,6 +15,7 @@
 * Added `grype`, `semgrep`, `clamav`, and `owasp-zap` skills for triaging existing scan results
 * Added the `mermaid-diagrams` skill for writing and checking Mermaid diagrams
 * Added the `loki` skill for querying and triaging logs with LogQL
+* Added the `zensical` skill with Finch-style User Guide and Developer Guide navigation
 
 ### Changed
 * Updated `agentfactory` to list the installed skills supplied through `--skill` in the generated developer instructions
