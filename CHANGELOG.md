@@ -11,6 +11,10 @@
 * Added `domain-aggregates`, `first-principles`, and `state-machines`, each with a Markdown generator and three worked examples
 * Added definitions for aggregates and state machines
 * Added a process for testing proposed first principles with the user before recording them
+* Added the `sigma-rules` skill for writing, reviewing, and validating SigmaHQ rules, correlations, and filters
+* Added `grype`, `semgrep`, `clamav`, and `owasp-zap` skills for triaging existing scan results
+* Added the `mermaid-diagrams` skill for writing and checking Mermaid diagrams
+* Added the `loki` skill for querying and triaging logs with LogQL
 
 ### Changed
 * Updated `agentfactory` to list the installed skills supplied through `--skill` in the generated developer instructions
@@ -22,7 +26,8 @@
 * Renamed `fix-github-workflow` to `github-actions` and `fix-gitlab-pipeline` to `gitlab-cicd`
 * Renamed `write-dockerfile` to `dockerfiles`, `write-go-code` to `go`, `write-rust` to `rust`, and `write-python-code` to `python`
 * Renamed `write-python-django` to `python-django` and `write-go-bubble-tea` to `go-bubbletea`
-* Renamed `write-vex-statement` to `vex`, `write-changelog` to `keep-a-changelog`, and `read-gitlab-work-items` to `gitlab-work-items`
+* Renamed `write-vex-statement` to `openvex` and focused it on authoring and validating OpenVEX documents
+* Renamed `write-changelog` to `keep-a-changelog` and `read-gitlab-work-items` to `gitlab-work-items`
 * Renamed `review-unit-tests` to `unit-tests`
 * Renamed `write-markdown-text` to `markdown` and `write-github-actions-workflow` to `github-actions-workflow`
 * Renamed `write-docker-compose` to `docker-compose` and `write-makefile` to `makefile`
