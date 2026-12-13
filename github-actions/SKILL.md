@@ -27,6 +27,8 @@ Check if the tools below are installed. If any of them are not installed, stop w
 
 Present concrete remediation options supported by the evidence. For each option, explain the files or workflow behavior it would change, expected benefit, risks, and verification approach. Recommend the smallest option that addresses the root cause and account for any maintainer feedback.
 
+If CI is needed for verification, identify the workflow and include the exact publishing actions needed to trigger it in the option.
+
 Ask the user to select an option and explicitly approve execution. Stop before any mutation until that approval is received. Analysis or a general request to resolve the failure does not authorize implementation, commits, pushes, comments, workflow dispatches, or pull request creation.
 
 ## Execute the Approved Option
@@ -35,13 +37,24 @@ After explicit approval, implement only the selected option. Use an existing bra
 
 **Verifying Changes**
 
-1. Run the relevant Makefile targets to confirm the changes address the root cause and any requested feedback. If there isn't a Makefile, stop your analysis/response and report that the repository does not have a Makefile. 
-2. If verification fails or cannot be completed, do not commit the changes. Stop your analysis/response and report the verification failure.
-3. If verification succeeds, go to "Publishing Changes."
+1. Run the relevant Makefile targets to confirm the changes address the root cause and any requested feedback. If there isn't a Makefile, stop your analysis/response and report that the repository does not have a Makefile.
+2. If a local check runs and detects a problem with the code or workflow, report the failure and stop before committing.
+3. If an environment issue prevents a check from running, complete the relevant checks that can run locally. Record the blocked target and the reason, such as a sandbox that cannot access Docker. Check whether GitHub Actions can run the blocked checks for the proposed branch or pull request. If the available local checks pass and CI can run the blocked checks, proceed to "Publishing Changes" with verification pending. If CI cannot run them, report the blocker and stop before committing.
+4. If all relevant local checks pass, go to "Publishing Changes."
 
 **Publishing Changes**
 
-Publishing is a separate mutation and requires explicit user approval unless the selected option already included the exact publishing actions. After approval, commit and push the changes if requested. If an approved pull request already exists, comment with a summary of the changes and verification results only when approved. Otherwise, create a pull request only when approved, using the [PR Template](assets/template-pull-request.md) for its body.
+Publishing is a separate mutation and requires explicit user approval unless the selected option already included the exact publishing actions. After approval, commit and push the changes if requested. Create a pull request only when approved, using the [PR Template](assets/template-pull-request.md) for its body. If CI verification is pending, state that in any approved pull request description.
+
+When CI verification is pending, request approval for any additional publishing actions needed to trigger the checks. Use the approved push, pull request, or workflow dispatch to trigger them. Use `gh` to find and monitor the run for the pushed commit. Inspect the jobs to confirm the blocked checks ran. Report the local and CI results with the run link. If a check fails, inspect and report the failure. If the run cannot start or a required check is skipped, report that verification remains incomplete.
+
+If you used an existing pull request, comment with a summary of the changes and verification results only when approved.
+
+**Examples**
+
+* If all relevant Makefile targets pass locally, publish the fix if approved and report the local results.
+* If the sandbox blocks Docker and lint passes, push to the approved branch that triggers the integration tests. Monitor the run for that commit and report the integration test result.
+* If an integration test runs locally and fails an assertion, report the failure and stop before committing.
 
 ## Error Handling
 

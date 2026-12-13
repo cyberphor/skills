@@ -16,6 +16,7 @@
 * Added the `mermaid-diagrams` skill for writing and checking Mermaid diagrams
 * Added the `loki` skill for querying and triaging logs with LogQL
 * Added the `zensical` skill with Finch-style User Guide and Developer Guide navigation
+* Added the `shell-scripts` skill for writing, reviewing, and validating POSIX shell scripts
 
 ### Changed
 * Updated `agentfactory` to list the installed skills supplied through `--skill` in the generated developer instructions
@@ -25,6 +26,7 @@
 * Required three examples when creating a skill with `agent-skills` and documented when to use `references/` and `assets/`
 * Renamed `write-text` to `technical-writing`
 * Renamed `fix-github-workflow` to `github-actions` and `fix-gitlab-pipeline` to `gitlab-cicd`
+* Updated `github-actions` to permit approved pushes for CI verification when the local environment blocks tests
 * Renamed `write-dockerfile` to `dockerfiles`, `write-go-code` to `go`, `write-rust` to `rust`, and `write-python-code` to `python`
 * Renamed `write-python-django` to `python-django` and `write-go-bubble-tea` to `go-bubbletea`
 * Renamed `write-vex-statement` to `openvex` and focused it on authoring and validating OpenVEX documents
