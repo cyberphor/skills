@@ -6,6 +6,7 @@ use std::{
 };
 
 const DEFAULT_ADR_DIRECTORY: &str = ".adr";
+const MAX_TITLE_SLUG_BYTES: usize = 255 - 20 - "-.md".len();
 
 fn invalid_input(message: impl Into<String>) -> io::Error {
     io::Error::new(io::ErrorKind::InvalidInput, message.into())
@@ -67,10 +68,17 @@ fn next_adr_number(directory: &Path) -> io::Result<u64> {
         let Some(file_name) = file_name.to_str() else {
             continue;
         };
-        let Some(number) = file_name
-            .strip_prefix("adr-")
-            .and_then(|name| name.strip_suffix(".md"))
-        else {
+        let Some(stem) = file_name.strip_suffix(".md") else {
+            continue;
+        };
+        let number = if let Some(number) = stem.strip_prefix("adr-") {
+            number
+        } else if let Some((number, title)) = stem.split_once('-')
+            && number.len() >= 4
+            && !title.is_empty()
+        {
+            number
+        } else {
             continue;
         };
         if number.is_empty() || !number.bytes().all(|digit| digit.is_ascii_digit()) {
@@ -100,12 +108,39 @@ fn render_adr(number: u64, fields: &BTreeMap<&str, &str>) -> String {
     )
 }
 
+fn title_slug(title: &str) -> String {
+    let slug = title
+        .split(|character: char| !character.is_alphanumeric())
+        .filter(|word| !word.is_empty())
+        .collect::<Vec<_>>()
+        .join("-")
+        .to_lowercase();
+    if slug.is_empty() {
+        return String::from("decision");
+    }
+
+    let mut end = slug.len().min(MAX_TITLE_SLUG_BYTES);
+    while !slug.is_char_boundary(end) {
+        end -= 1;
+    }
+    slug[..end].trim_end_matches('-').to_owned()
+}
+
 fn create_adr(directory: &Path, fields: &BTreeMap<&str, &str>) -> io::Result<PathBuf> {
     fs::create_dir_all(directory)?;
 
+    // Titles differ between writers, so lock numbering separately from the ADR file.
+    let lock_file = OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .open(directory.join(".adrfactory.lock"))?;
+    lock_file.lock()?;
+
+    let slug = title_slug(fields["title"]);
     loop {
         let number: u64 = next_adr_number(directory)?;
-        let path: PathBuf = directory.join(format!("adr-{number:03}.md"));
+        let path: PathBuf = directory.join(format!("{number:04}-{slug}.md"));
         let file_result = OpenOptions::new().write(true).create_new(true).open(&path);
 
         match file_result {

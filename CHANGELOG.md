@@ -19,6 +19,7 @@
 * Added the `shell-scripts` skill for writing, reviewing, and validating POSIX shell scripts
 * Added the `github-issues` skill for finding, summarizing, and managing GitHub issues
 * Added the `adr` skill and `adrfactory` to generate numbered records in Michael Nygard’s format. Output defaults to `.adr/` and accepts `--output-dir`.
+* Named new ADR files with a four-digit number and a hyphenated title, such as `0001-source-storage.md`
 
 ### Changed
 * Updated `agentfactory` to list the installed skills supplied through `--skill` in the generated developer instructions
