@@ -1,6 +1,6 @@
 ---
 name: adr
-description: Creates, reviews, and/or updates Architecture Decision Records (ADRs). Use when asked to create, review, and/or update an ADR.
+description: Creates Architecture Decision Records (ADRs). Use when asked to create an ADR.
 compatibility: Requires cargo, make, and rustc to install adrfactory from source.
 metadata:
   author: Victor Fernandez III
