@@ -20,7 +20,7 @@ jobs:
         uses: astral-sh/setup-uv@v10.1.0
 
       - name: Validate skills and create package
-        run: make validate package
+        run: make -f Makefile validate package
 
       - name: Create GitHub release
         uses: softprops/action-gh-release@v3

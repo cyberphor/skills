@@ -12,7 +12,7 @@ SHELL := /bin/bash
 ARCHIVE_PATH := skills.tar.gz
 
 # Identify top-level directories containing a skill.
-SKILL_PATHS := $(wildcard skills/*/)
+SKILL_PATHS := $(dir $(wildcard */SKILL.md))
 SKILL_COUNT := $(words $(SKILL_PATHS))
 SKILL_WORD  := $(if $(filter 1,$(SKILL_COUNT)),skill,skills)
 

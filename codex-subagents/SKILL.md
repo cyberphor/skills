@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Codex Subagents
-
 ## Prerequisites
 
 Check if the tools listed below are installed. If any of them are not installed, stop what you are doing, report which tools are missing, and do not continue.

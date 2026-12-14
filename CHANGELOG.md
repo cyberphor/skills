@@ -18,6 +18,7 @@
 * Added the `zensical` skill with Finch-style User Guide and Developer Guide navigation
 * Added the `shell-scripts` skill for writing, reviewing, and validating POSIX shell scripts
 * Added the `github-issues` skill for finding, summarizing, and managing GitHub issues
+* Added the `adr` skill and `adrfactory` to generate numbered records in Michael Nygard’s format. Output defaults to `.adr/` and accepts `--output-dir`.
 
 ### Changed
 * Updated `agentfactory` to list the installed skills supplied through `--skill` in the generated developer instructions
