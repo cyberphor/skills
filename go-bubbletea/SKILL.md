@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write a Go Bubble Tea App
-
 Read and apply `go` from the active skill catalog or [sibling skill](../go/SKILL.md) for Go style, package organization, errors, and Makefiles. Reuse it if already loaded.
 
 Inspect `go.mod`, imports, existing models, component dependencies, and tests before selecting APIs. Preserve the installed major version unless migration is requested. Check Bubbles and Lip Gloss compatibility when using those libraries.

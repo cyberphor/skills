@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Fix a GitHub Actions Workflow
-
 ## Prerequisites
 
 Check if the tools below are installed. If any of them are not installed, stop what you are doing, report which tools are missing, and do not continue.

@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Make an Agent Skill
-
 ## Frontmatter
 
 * Start the skill name with a verb that describes the action.
@@ -21,14 +19,13 @@ metadata:
 
 ## Body Content
 
-* Start the body with a grammatically natural "How to" header that expands the skill name. Restore any omitted articles, prepositions, and type words that make the title natural. For example, use `# How to Make an Agent Skill` for `agent-skills`.
 * If there is a specification relevant to the skill, use it to inform how the skill's body content is organized. For example, the sections in the `markdown` skill were chosen based on the sections in [the original specification for Markdown](https://daringfireball.net/projects/markdown/syntax). The sections in the `python` skill were chosen based on the sections in [the Python standard library reference manual](https://docs.python.org/3/library/index.html).
 * Use fenced code blocks in skills and their Markdown references. Start both fences at the left margin, outside lists. Preserve the indentation required by the code itself.
 * Include three examples that show how to apply the skill.
 
 ## Progressive Disclosure
 
-* Keep the `SKILL.md` file below 500 lines. 
+* Keep the `SKILL.md` file less than 100 lines. 
 
 ## Optional Directories
 

@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write Mermaid Diagrams
-
 ## Choose the Diagram Type
 
 * Use `flowchart` for steps and decisions in a process.

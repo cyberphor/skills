@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write a Dockerfile
-
 Inspect the existing Dockerfile, build context, dependency manifests, image consumers, and runtime requirements before editing. Preserve required entrypoints, ports, architecture support, and artifact paths. Apply changes to the requested image rather than imposing a new deployment workflow.
 
 Read and apply `technical-writing` from the active skill catalog or [sibling skill](../technical-writing/SKILL.md) when drafting comments or explanations. Reuse it if already loaded.

@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write a Makefile
-
 Use Makefiles as a readable entrypoint for routine project tasks. Inspect the existing Makefile, project configuration, and invoked tools before editing. Align targets being changed with these preferences, including small directly related changes needed for consistency. Established inconsistent style alone does not override these preferences. Respect explicit user and repository instructions and configuration. Preserve target interfaces, required tooling, and behavior unless the relevant preference or task calls for a change. Avoid unrelated project-wide target renames, restructuring, or reformatting.
 
 Read and apply `technical-writing` from the active skill catalog or [sibling skill](../technical-writing/SKILL.md) when writing comments or task descriptions. Reuse it if already loaded.

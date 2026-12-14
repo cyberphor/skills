@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write and Review Sigma Rules
-
 Use the [SigmaHQ specification](https://github.com/SigmaHQ/sigma-specification) for Sigma rule syntax and behavior. If the project pins a specification version, use that version. When contributing to the SigmaHQ rule repository, apply its [rule conventions](https://github.com/SigmaHQ/sigma-specification/blob/main/sigmahq/sigmahq-rule-convention.md).
 
 ## Detection Rules

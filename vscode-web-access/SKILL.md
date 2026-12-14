@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Set Up Local VS Code Web Access
-
 ## Start VS Code
 
 1. Open a terminal in the environment that contains the workspace files. For files in WSL, open a WSL terminal.

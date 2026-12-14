@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Triage Grype Findings
-
 1. Confirm the scan date, database version, and artifact digest or version when available.
 2. Record the advisory ID, package ecosystem, name, installed version, location, match type, severity, and fix state. [Understanding Grype results](https://oss.anchore.com/docs/guides/vulnerability/interpreting-results/).
 3. Verify the match against the advisory and package ecosystem. Check broad CPE matches and distro-specific backports.

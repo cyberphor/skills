@@ -17,6 +17,7 @@
 * Added the `loki` skill for querying and triaging logs with LogQL
 * Added the `zensical` skill with Finch-style User Guide and Developer Guide navigation
 * Added the `shell-scripts` skill for writing, reviewing, and validating POSIX shell scripts
+* Added the `github-issues` skill for finding, summarizing, and managing GitHub issues
 
 ### Changed
 * Updated `agentfactory` to list the installed skills supplied through `--skill` in the generated developer instructions
@@ -32,7 +33,7 @@
 * Renamed `write-vex-statement` to `openvex` and focused it on authoring and validating OpenVEX documents
 * Renamed `write-changelog` to `keep-a-changelog` and `read-gitlab-work-items` to `gitlab-work-items`
 * Renamed `review-unit-tests` to `unit-tests`
-* Renamed `write-markdown-text` to `markdown` and `write-github-actions-workflow` to `github-actions-workflow`
+* Renamed `write-markdown-text` to `markdown`
 * Renamed `write-docker-compose` to `docker-compose` and `write-makefile` to `makefile`
 * Dropped the `fix-` prefix from `uds-core-k3d-deployment`, `uds-core-k8s-workload`, `vscode-web-access`, and `wsl-port-forwarding`
 * Renamed the `first-principles` generator to `first_principles.py`
@@ -42,6 +43,8 @@
 
 ### Removed
 * Removed the `domain-modeling` skill
+* Removed the `github-actions-workflow` skill, published as `write-github-actions-workflow` in 0.1.10
+* Removed the top-level `How to` headings from 24 skills
 
 ## [0.1.10]
 ### Added

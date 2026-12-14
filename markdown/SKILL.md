@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write Markdown Text
-
 ## Headers
 
 Read the [complete Markdown document example](reference/example-complete-markdown-document.md) when a full document example would help.

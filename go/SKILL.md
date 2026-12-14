@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write Go Code
-
 Write Go code with explicit control flow, focused packages, and consistent conventions.
 
 ## Incremental Adoption

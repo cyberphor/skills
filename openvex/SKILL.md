@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write OpenVEX Documents
-
 OpenVEX records a vulnerability's status for a specific product. Use the specification version that the intended consumer supports. [OpenVEX specification](https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md).
 
 ## Evidence and Status

@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write Zensical Docs
-
 ## Set Up the Layout
 
 1. Find the project's Zensical configuration and content directory. For an existing site, preserve its paths, settings, and published links.

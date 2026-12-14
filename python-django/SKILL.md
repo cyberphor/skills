@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write a Django App in Python
-
 Read and apply `python` from the active skill catalog or [sibling skill](../python/SKILL.md) for Python style and tooling. Reuse it if already loaded.
 
 Inspect the installed Django version, settings, app configuration, relevant models, URL patterns, views, templates, migrations, and tests before editing. Use documentation for that version. Preserve the project's app boundaries, database backend, authentication model, and deployment configuration.

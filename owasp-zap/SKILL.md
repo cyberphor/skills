@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Triage OWASP ZAP Findings
-
 1. Record the alert reference or rule ID, URL, method, parameter, risk, and confidence. Group duplicates while retaining affected instances. [ZAP alert fields](https://www.zaproxy.org/docs/desktop/start/features/alerts/).
 2. Check the alert against captured evidence and application context. Set priority using impact, exposure, and evidence strength.
 3. Record a disposition and a fix or evidence needed. Keep verification pending until existing evidence confirms the fix.

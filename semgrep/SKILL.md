@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Triage Semgrep Findings
-
 1. Confirm the scanned revision and record the rule ID, file, and line for each finding.
 2. Review the rule and matched code. Trace relevant data flow and check safeguards at that revision. [Semgrep rule documentation](https://docs.semgrep.dev/writing-rules/overview).
 3. For dependency findings, check the version and reported reachability. For secret findings, record the reported validation status and redact values.

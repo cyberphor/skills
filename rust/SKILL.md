@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write Rust Code
-
 * Init new Rust projects using Cargo. If Rust is not installed, stop what you are doing, report the issue, and do not continue.
 * Error messages must describe what was expected.
 * Put logic in lib.rs so it’s importable.

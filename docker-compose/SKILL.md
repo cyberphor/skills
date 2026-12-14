@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write Docker Compose
-
 Inspect the Compose files, overrides, profiles, environment inputs, Dockerfiles, and existing task commands before editing. Use Compose v2 through `docker compose`. Preserve service names, persistent data, and the intended development or deployment scope. Do not add the obsolete top-level `version` key.
 
 Read and apply `technical-writing` from the active skill catalog or [sibling skill](../technical-writing/SKILL.md) when drafting comments or explanations. Reuse it if already loaded. Resolve `makefile` through the catalog or [sibling skill](../makefile/SKILL.md) when changing Makefile tasks.

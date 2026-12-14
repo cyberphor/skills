@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Keep a Changelog
-
 1. Identify the checked-out commit.
 2. Identify the latest tag in the checked-out commit's history. 
 3. Review the changes between that tag and the checked-out commit.

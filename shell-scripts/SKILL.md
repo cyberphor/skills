@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Shell Scripts
-
 ## Scope and Compatibility
 
 Before editing, inspect the script, its callers, and the repository's instructions and tooling. Check how callers invoke the script, including in CI. Identify the target shells, operating systems, and utility dependencies.

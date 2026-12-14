@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Fix WSL Port Forwarding
-
 Restore access to a service in WSL 2 from `localhost` on the Windows host. Keep a local development server on its loopback address when the user only needs access from that host.
 
 ## Identify the Fault

@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# How to Write Python Code
-
 Use this skill to produce Python that is explicit, readable, typed, and operationally simple.
 
 ## Prose
