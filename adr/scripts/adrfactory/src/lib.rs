@@ -1,6 +1,7 @@
 use std::{
     collections::BTreeMap,
-    fs::{self, OpenOptions},
+    ffi::OsStr,
+    fs::{self, File},
     io::{self, Write},
     path::{Path, PathBuf},
 };
@@ -25,8 +26,12 @@ fn parse_arguments(args: &[String]) -> io::Result<BTreeMap<&str, &str>> {
             "--context" => "context",
             "--decision" => "decision",
             "--status" => "status",
-            "--consequences" => "consequences",
+            "--easier" => "easier",
+            "--harder" => "harder",
+            "--risk" => "risk",
+            "--superseded-by" => "superseded-by",
             "--output-dir" => "output-dir",
+            "--output-file" => "output-file",
             _ => return Err(invalid_input(format!("Unknown option {flag}"))),
         };
 
@@ -38,17 +43,28 @@ fn parse_arguments(args: &[String]) -> io::Result<BTreeMap<&str, &str>> {
         }
     }
 
-    for field in ["title", "context", "decision", "status", "consequences"] {
-        if !fields.contains_key(field) {
-            return Err(invalid_input(format!("Expected required option --{field}")));
+    if let Some(&file_name) = fields.get("output-file") {
+        if Path::new(file_name).file_name() != Some(OsStr::new(file_name)) {
+            return Err(invalid_input(
+                "Expected --output-file to contain a filename without a directory path",
+            ));
         }
+    } else if !fields.contains_key("title") {
+        return Err(invalid_input("Expected --title or --output-file"));
     }
 
-    let title = fields["title"];
-    if title.contains(['\n', '\r']) {
+    if let Some(title) = fields.get("title")
+        && title.contains(['\n', '\r'])
+    {
         return Err(invalid_input(
             "Expected --title to contain a single line of text",
         ));
+    }
+
+    for field in ["decision", "context", "easier", "harder", "risk", "status"] {
+        if !fields.contains_key(field) {
+            return Err(invalid_input(format!("Expected required option --{field}")));
+        }
     }
 
     Ok(fields)
@@ -71,17 +87,13 @@ fn next_adr_number(directory: &Path) -> io::Result<u64> {
         let Some(stem) = file_name.strip_suffix(".md") else {
             continue;
         };
-        let number = if let Some(number) = stem.strip_prefix("adr-") {
-            number
-        } else if let Some((number, title)) = stem.split_once('-')
-            && number.len() >= 4
-            && !title.is_empty()
-        {
-            number
-        } else {
+        let Some((number, title)) = stem.split_once('-') else {
             continue;
         };
-        if number.is_empty() || !number.bytes().all(|digit| digit.is_ascii_digit()) {
+        if number.len() < 4
+            || !number.bytes().all(|digit| digit.is_ascii_digit())
+            || title.is_empty()
+        {
             continue;
         }
         let number: u64 = number.parse().map_err(|_| {
@@ -97,14 +109,52 @@ fn next_adr_number(directory: &Path) -> io::Result<u64> {
     })
 }
 
-fn render_adr(number: u64, fields: &BTreeMap<&str, &str>) -> String {
+fn render_adr(fields: &BTreeMap<&str, &str>) -> String {
+    let superseded_by = fields.get("superseded-by").copied().unwrap_or("n/a");
+
     format!(
-        "# ADR {number}: {}\n\n## Context\n\n{}\n\n## Decision\n\n{}\n\n## Status\n\n{}\n\n## Consequences\n\n{}\n",
-        fields["title"],
-        fields["context"],
-        fields["decision"],
-        fields["status"],
-        fields["consequences"],
+        "## Decision
+
+**What are we proposing and/or going to do?**
+
+{decision}
+
+## Context
+
+**What is motivating this change?**
+
+{context}
+
+## Consequences
+
+**What will become easier to do because of this change?**
+
+{easier}
+
+**What will become harder to do because of this change?**
+
+{harder}
+
+**How does this change increase or reduce the current level of risk (in the context of security, privacy, financial, and/or performance)?**
+
+{risk}
+
+## Status
+
+**What is the status of this change (i.e., proposed, accepted, rejected, deprecated, or superseded)?**
+
+{status}
+
+**If the change has been superseded, what URL can we use to read and reference the new Architecture Decision Record?**
+
+{superseded_by}
+",
+        decision = fields["decision"],
+        context = fields["context"],
+        easier = fields["easier"],
+        harder = fields["harder"],
+        risk = fields["risk"],
+        status = fields["status"],
     )
 }
 
@@ -126,30 +176,67 @@ fn title_slug(title: &str) -> String {
     slug[..end].trim_end_matches('-').to_owned()
 }
 
+#[cfg(not(unix))]
+fn has_adr_number_conflict(directory: &Path, number: u64, path: &Path) -> io::Result<bool> {
+    let prefix = format!("{number:04}-");
+    for entry in fs::read_dir(directory)? {
+        let entry = entry?;
+        if entry.path() != path
+            && let Some(name) = entry.file_name().to_str()
+            && name.starts_with(&prefix)
+            && name.ends_with(".md")
+        {
+            return Ok(true);
+        }
+    }
+    Ok(false)
+}
+
+fn write_adr(mut file: File, path: &Path, contents: &str) -> io::Result<()> {
+    if let Err(error) = file.write_all(contents.as_bytes()) {
+        drop(file);
+        let _ = fs::remove_file(path);
+        return Err(error);
+    }
+    Ok(())
+}
+
 fn create_adr(directory: &Path, fields: &BTreeMap<&str, &str>) -> io::Result<PathBuf> {
     fs::create_dir_all(directory)?;
 
-    // Titles differ between writers, so lock numbering separately from the ADR file.
-    let lock_file = OpenOptions::new()
-        .write(true)
-        .create(true)
-        .truncate(false)
-        .open(directory.join(".adrfactory.lock"))?;
-    lock_file.lock()?;
+    // Serialize number assignment on Unix without adding a lock file to the directory.
+    #[cfg(unix)]
+    let directory_handle = File::open(directory)?;
+    #[cfg(unix)]
+    directory_handle.lock()?;
+
+    let contents = render_adr(fields);
+    if let Some(&file_name) = fields.get("output-file") {
+        let path = directory.join(file_name);
+        let file = File::create_new(&path)?;
+        write_adr(file, &path, &contents)?;
+        return Ok(path);
+    }
 
     let slug = title_slug(fields["title"]);
     loop {
         let number: u64 = next_adr_number(directory)?;
         let path: PathBuf = directory.join(format!("{number:04}-{slug}.md"));
-        let file_result = OpenOptions::new().write(true).create_new(true).open(&path);
-
-        match file_result {
-            Ok(mut file) => {
-                if let Err(error) = file.write_all(render_adr(number, fields).as_bytes()) {
-                    drop(file);
-                    let _ = fs::remove_file(&path);
-                    return Err(error);
+        match File::create_new(&path) {
+            Ok(file) => {
+                // Where directory locking is unavailable, release the new file and retry
+                // if another writer claimed the same number with a different title.
+                #[cfg(not(unix))]
+                match has_adr_number_conflict(directory, number, &path) {
+                    Ok(false) => {}
+                    conflict => {
+                        drop(file);
+                        fs::remove_file(&path)?;
+                        conflict?;
+                        continue;
+                    }
                 }
+                write_adr(file, &path, &contents)?;
                 return Ok(path);
             }
             Err(error) if error.kind() == io::ErrorKind::AlreadyExists => continue,
@@ -162,8 +249,17 @@ pub fn run(args: impl IntoIterator<Item = String>) -> io::Result<()> {
     let args: Vec<String> = args.into_iter().collect();
     if args == ["--help"] || args == ["-h"] {
         println!(
-            "Usage: adrfactory --title TITLE --context CONTEXT --decision DECISION --status STATUS --consequences CONSEQUENCES [--output-dir PATH]\n\
-             Run from the project root. The default output directory is {DEFAULT_ADR_DIRECTORY}/."
+            "Usage: adrfactory --decision DECISION --context CONTEXT \\
+                  --easier TEXT --harder TEXT --risk TEXT --status STATUS \\
+                  [--title TITLE] [--output-file NAME] [--output-dir PATH] \\
+                  [--superseded-by URL]
+
+Use --title to generate a numbered filename, or --output-file to set the exact filename.
+If both are supplied, --output-file takes precedence.
+
+Omitted --superseded-by uses 'n/a'.
+
+Run from the project root. The default output directory is {DEFAULT_ADR_DIRECTORY}/."
         );
         return Ok(());
     }

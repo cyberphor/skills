@@ -1,8 +1,3 @@
-# `skills`
-Agent skills for approaching software-related problems like how [Victor Fernandez III](https://github.com/cyberphor) would.
-
-## Contributing
-
 * Update `CHANGELOG.md` when making changes to any of the skills in this repository.
 * Add changes to an explicit current or next planned release section in `CHANGELOG.md`.
 * Never modify a published or tagged release section.
