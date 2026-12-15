@@ -11,6 +11,8 @@ metadata:
 * Prefer using `main` as the entrypoint to the script to make it easier for other developers to orient themselves in the script
 * Write syntax in a way that is compliant with the [POSIX Shell and Utilities specification](https://pubs.opengroup.org/onlinepubs/9799919799/utilities/contents.html)
 * When constants are involved, define them at the top - not throughout the script
+* When using `mktemp`, use three `X`s as the default naming convention
+
 * Quote expansions by default
 * Use `"$@"` to forward positional arguments and `set --` to build an argument list when appropriate
 * Use `[ ... ]` for tests and `case` to dispatch on options or values
@@ -34,3 +36,4 @@ metadata:
 * Run `sh -n` and, when available, `shellcheck --shell sh`
 * Exercise the changed behavior with isolated fixtures under the target shells
 * Cover paths with spaces, empty inputs, command failures, cleanup, and exit statuses where applicable
+

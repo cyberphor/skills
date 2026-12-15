@@ -47,6 +47,7 @@
 * Removed `bill` terminology from `state-machines` and renamed its generator to `state_machines.py`
 * Updated skill references to use the new names, including `technical-writing`
 * Consolidated the `shell-scripts` guidance into one bulleted list
+* Formatted `agent-skills` guidance as bullets without ending periods
 
 ### Removed
 * Removed the `domain-modeling` skill
