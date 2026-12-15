@@ -1,6 +1,7 @@
 ---
 name: dockerfiles
 description: Writes or updates Dockerfiles and their build contexts. Use when asked to create or update container image builds or runtime packaging.
+compatibility: Requires the Docker CLI and access to a Docker engine for build and runtime verification. BuildKit features require a BuildKit-enabled builder.
 metadata:
   author: Victor Fernandez III
 ---
@@ -34,3 +35,9 @@ Report the image changes and checks actually completed. If Docker or required de
 * [Docker build best practices](https://docs.docker.com/build/building/best-practices/) for image design, caching, and context exclusions.
 * [Multi-stage builds](https://docs.docker.com/build/building/multi-stage/) for stage selection and artifact copying.
 * [Build secrets](https://docs.docker.com/build/building/secrets/) for credential mounts.
+
+## Examples
+
+* [Build a small Go runtime image](references/example-multistage-go.md)
+* [Keep generated files out of the build context](references/example-build-context.md)
+* [Make a nonroot runtime able to write its state](references/example-nonroot-runtime.md)

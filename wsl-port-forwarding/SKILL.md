@@ -30,4 +30,8 @@ A rule is stale when evidence shows that it was for this service and its destina
 2. Confirm that the Windows client receives the expected response at `localhost`. For HTTP, verify the expected page or response body as well as the status code.
 3. Report the working Windows URL, the cause, and the change. State whether the service is running and give its normal start command.
 
-See the [example of removing a stale Windows port proxy rule](reference/example-stale-portproxy-rule.md) for commands and expected results.
+## Examples
+
+* [Remove a stale Windows port proxy rule](references/example-stale-portproxy-rule.md)
+* [Identify a service that stopped inside WSL](references/example-service-not-listening.md)
+* [Isolate a Windows browser proxy problem](references/example-windows-browser-proxy.md)

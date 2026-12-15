@@ -26,6 +26,6 @@ Run the project's docs build command or `zensical build --strict` from the confi
 
 ## Examples
 
-* For a CLI, put installation and the first command in User Guide Getting Started. Put the source build and tests in Developer Guide Getting Started.
-* For a library, put the first import and API call in the User Guide. Put compatibility decisions and release procedures in the Developer Guide.
-* When adding a troubleshooting page, link it from the relevant guide index and place it in that guide's navigation.
+* [Organize CLI Documentation](references/example-cli-docs.md)
+* [Organize Library Documentation](references/example-library-docs.md)
+* [Add a Troubleshooting Page](references/example-troubleshooting-page.md)

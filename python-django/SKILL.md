@@ -1,6 +1,7 @@
 ---
 name: python-django
 description: Writes or updates Django projects, models, forms, views, and migrations. Use when asked to create or update Python code that depends on Django framework behavior.
+compatibility: Running checks requires the project's Python environment with Django and its configured runner. Use uv when it is the runner. Database tests require an isolated test database.
 metadata:
   author: Victor Fernandez III
 ---
@@ -31,9 +32,11 @@ Use the project's settings and runner. Typical checks are `uv run python manage.
 
 Test the changed request, validation failure, permission boundary, or database behavior when warranted. Use Django's test client and database test classes rather than a live deployment. Choose `TransactionTestCase` when the test must observe real transaction boundaries. Report completed checks and database or environment limitations.
 
-## Project Example
+## Examples
 
-Read the [Nostromo memory API example](reference/example-nostromo-memory-api.md) when working on a Django Ninja API with app-level routers, typed schemas, related records, or constrained upserts. It adapts patterns from Kaiju and Squidfall without requiring their architecture for other Django projects.
+* [Nostromo memory API](references/example-nostromo-memory-api.md) shows app-level routers, typed schemas, related records, and constrained upserts in Django Ninja. It adapts patterns from Kaiju and Squidfall without requiring their architecture for other Django projects.
+* [Scope a detail view to its owner](references/example-owner-scoped-detail.md)
+* [Backfill rows before requiring a field](references/example-backfill-before-constraint.md)
 
 ## Official References
 

@@ -26,4 +26,8 @@ If VS Code prompts for its server license terms, let the user review and accept 
 3. If the port is in use, start VS Code on another available port. If the service works in WSL and the Windows browser cannot connect, use the [WSL port forwarding skill](../wsl-port-forwarding/SKILL.md) to check Windows localhost access.
 4. To stop VS Code Web, press `Ctrl+C` in the terminal that started it.
 
-See the [WSL workspace example](reference/example-wsl-workspace.md).
+## Examples
+
+* [Open a WSL workspace](references/example-wsl-workspace.md)
+* [Open a desktop workspace from its CLI](references/example-desktop-workspace.md)
+* [Start on a different loopback port](references/example-occupied-loopback-port.md)

@@ -1,7 +1,7 @@
 ---
 name: github-actions
 description: Reads GitHub Actions workflow evidence and updates the affected repository with an approved fix. Use when asked to read or fix a failed GitHub Actions workflow run.
-compatibility: Requires access to the internet, the GitHub CLI (gh), and a GitHub Personal Access Token (saved as an environment variable called GH_TOKEN) with at least Contents (Read and write), Pull requests (Read and write), and Workflows (Read and write) permissions in the repository where the workflow ran.
+compatibility: Requires access to the internet, the GitHub CLI (gh), Make (make), and a GitHub Personal Access Token (saved as an environment variable called GH_TOKEN) with at least Contents (Read and write), Pull requests (Read and write), and Workflows (Read and write) permissions in the repository where the workflow ran.
 metadata:
   author: Victor Fernandez III
 ---
@@ -50,9 +50,9 @@ If you used an existing pull request, comment with a summary of the changes and 
 
 **Examples**
 
-* If all relevant Makefile targets pass locally, publish the fix if approved and report the local results.
-* If the sandbox blocks Docker and lint passes, push to the approved branch that triggers the integration tests. Monitor the run for that commit and report the integration test result.
-* If an integration test runs locally and fails an assertion, report the failure and stop before committing.
+* [Local Checks Pass](references/example-local-checks-pass.md)
+* [Verify in CI](references/example-verify-in-ci.md)
+* [Local Integration Test Fails](references/example-local-integration-test-fails.md)
 
 ## Error Handling
 

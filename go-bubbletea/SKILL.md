@@ -1,6 +1,7 @@
 ---
 name: go-bubbletea
 description: Writes or updates Go terminal interfaces using Bubble Tea. Use when asked to create or update model commands, messages, rendering, or terminal lifecycle behavior.
+compatibility: Formatting and tests require the project's Go toolchain, including go and gofmt, and tests use the project's Bubble Tea version. Interactive verification uses a terminal when available.
 metadata:
   author: Victor Fernandez III
 ---
@@ -48,3 +49,9 @@ For an interactive change, verify focus, resizing, the relevant loading or error
 * [Bubble Tea v1 reference](https://github.com/charmbracelet/bubbletea/tree/v1.3.10) for the v1 API family. Consult the project's exact version when needed.
 * [v2 upgrade guide](https://github.com/charmbracelet/bubbletea/blob/main/UPGRADE_GUIDE_V2.md) for import, view, input, and terminal API differences.
 * [Commands tutorial](https://github.com/charmbracelet/bubbletea/tree/main/tutorials/commands) for command and message separation.
+
+## Examples
+
+* [Ignore an outdated search result](references/example-ignore-stale-results.md)
+* [Preserve the quit key in a focused field](references/example-text-input-focus.md)
+* [Render a narrow terminal view](references/example-resize-status-view.md)

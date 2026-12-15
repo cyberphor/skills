@@ -1,7 +1,7 @@
 ---
 name: domain-aggregates
 description: Documents domain aggregates and the rules they enforce. Use when asked to identify or document a project's aggregates.
-compatibility: Requires Python 3.9 or later.
+compatibility: The generator requires Cargo and Rust 1.89 or later. The first build may need network access to download dependencies.
 metadata:
   author: Victor Fernandez III
 ---
@@ -16,10 +16,10 @@ An aggregate is a group of domain objects that the system changes as one unit to
 
 ## Documenting Domain Aggregates
 
-From the skill directory, run the [domain aggregates script](scripts/domain_aggregates.py). Pass a JSON array of aggregates on standard input. Review the Markdown before saving it or merging it into the existing file.
+From the skill directory, run the [domain aggregates generator](scripts/domain-aggregates/Cargo.toml). Pass a JSON array of aggregates on standard input. Review the Markdown before saving it or merging it into the existing file.
 
 ```bash
-python3 scripts/domain_aggregates.py <<'JSON'
+cargo run --quiet --locked --manifest-path scripts/domain-aggregates/Cargo.toml <<'JSON'
 [
   {
     "name": "Library Book Copy",

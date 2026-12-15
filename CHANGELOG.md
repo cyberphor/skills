@@ -2,6 +2,7 @@
 
 ## 0.1.11
 ### Added
+* Added a runnable Rust Hello World CLI example to `agent-skills`
 * Added the `codex-subagents` skill with steps to install and run `agentfactory`
 * Added the `agentfactory` Cargo package and Makefile to build and install the project-scoped Codex agent generator
 * Listed the commands required by `codex-subagents` in alphabetical order
@@ -22,6 +23,7 @@
 * Named new ADR files with a four-digit number and a hyphenated title, such as `0001-source-storage.md`
 * Added generated ADR examples for a container image, a pipeline, and a Terraform module
 * Added `--output-file` to set the ADR filename. The default uses the next number and the decision title.
+* Added worked examples to 19 skills and moved nine skills' inline examples into separate reference files
 
 ### Changed
 * Required separate answers about benefits, costs, and risk. ADR numbering now uses the `NNNN-title.md` filename format.
@@ -37,7 +39,7 @@
 * Renamed `write-dockerfile` to `dockerfiles`, `write-go-code` to `go`, `write-rust` to `rust`, and `write-python-code` to `python`
 * Renamed `write-python-django` to `python-django` and `write-go-bubble-tea` to `go-bubbletea`
 * Renamed `write-vex-statement` to `openvex` and focused it on authoring and validating OpenVEX documents
-* Renamed `write-changelog` to `keep-a-changelog` and `read-gitlab-work-items` to `gitlab-work-items`
+* Renamed `write-changelog` to `changelog` and `read-gitlab-work-items` to `gitlab-work-items`
 * Renamed `review-unit-tests` to `unit-tests`
 * Renamed `write-markdown-text` to `markdown`
 * Renamed `write-docker-compose` to `docker-compose` and `write-makefile` to `makefile`
@@ -46,6 +48,12 @@
 * Removed `bill` terminology from `domain-aggregates` and renamed its generator to `domain_aggregates.py`
 * Removed `bill` terminology from `state-machines` and renamed its generator to `state_machines.py`
 * Updated skill references to use the new names, including `technical-writing`
+* Renamed `reference/` to `references/` and updated example links in `go`, `makefile`, `markdown`, `python`, `python-django`, `vscode-web-access`, and `wsl-port-forwarding`
+* Documented tool and access requirements in the `compatibility` fields of 12 skills
+* Moved detailed Go and Python guidance into reference files to keep both skill files under 100 lines
+* Replaced the domain aggregate, first principles, state machine, and glossary Python tools with Rust CLIs
+* Renamed `keep-a-glossary` to `glossary` and its template to `template-glossary.md`
+* Formatted the Loki query examples as fenced code blocks
 * Consolidated the `shell-scripts` guidance into one bulleted list
 * Formatted `agent-skills` guidance as bullets without ending periods
 

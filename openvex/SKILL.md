@@ -29,6 +29,6 @@ Record supporting evidence and relevant deployment conditions in `status_notes`.
 
 **Examples**
 
-* A file inventory confirms the shipped image omits the flagged dependency. Use `not_affected` with `component_not_present`.
-* The rebuilt image contains the vendor's patched package. Mark that image `fixed`.
-* Evidence for the shipped package's claimed backport is pending. Use `under_investigation`.
+* [Component Not Present](references/example-component-not-present.md)
+* [Vendor Fix](references/example-vendor-fix.md)
+* [Backport Under Investigation](references/example-backport-under-investigation.md)

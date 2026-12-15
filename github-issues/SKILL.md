@@ -21,26 +21,8 @@ metadata:
 
 ## Examples
 
-**Summarize open bugs.** List the matching issues, check whether the list reached the limit, and read relevant discussions before reporting status and blockers.
-
-```sh
-gh issue list --repo OWNER/REPO --state open --label bug --limit 100 \
-  --json number,title,url,assignees,updatedAt
-gh issue view 42 --repo OWNER/REPO --json title,body,state,comments,url
-```
-
-**File a documentation issue.** After checking for duplicates, prepare a temporary `issue.md` using the repository template. Submit it when the user asks to file the issue and verify the returned URL.
-
-```sh
-gh issue create --repo OWNER/REPO --title 'Document the configuration reload command' \
-  --body-file issue.md
-```
-
-**Close a completed issue.** Confirm the issue number and the completion evidence, close it as requested, and verify the result.
-
-```sh
-gh issue close 42 --repo OWNER/REPO --reason completed
-gh issue view 42 --repo OWNER/REPO --json state,url
-```
+* [Summarize Open Bugs](references/example-summarize-open-bugs.md)
+* [File a Documentation Issue](references/example-file-documentation-issue.md)
+* [Close a Completed Issue](references/example-close-completed-issue.md)
 
 See the [GitHub CLI issue reference](https://cli.github.com/manual/gh_issue) for command options.

@@ -1,6 +1,7 @@
 ---
 name: docker-compose
 description: Writes or updates Docker Compose service configurations. Use when asked to create or update Compose services, connectivity, or startup configuration.
+compatibility: Requires Docker Compose v2 (docker compose) for configuration validation. Building or running services requires access to a Docker engine.
 metadata:
   author: Victor Fernandez III
 ---
@@ -33,3 +34,9 @@ Do not treat configuration validation as a runtime test. Avoid `down --volumes`,
 * [Startup and shutdown order](https://docs.docker.com/compose/how-tos/startup-order/) for readiness conditions.
 * [Compose secrets](https://docs.docker.com/compose/how-tos/use-secrets/) for service credential access.
 * [docker compose config](https://docs.docker.com/reference/cli/docker/compose/config/) for effective configuration validation.
+
+## Examples
+
+* [Connect a service to a private database](references/example-private-database.md)
+* [Wait for database readiness](references/example-database-readiness.md)
+* [Separate Compose interpolation from container environment](references/example-separate-interpolation.md)

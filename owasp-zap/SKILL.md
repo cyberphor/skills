@@ -12,6 +12,6 @@ metadata:
 
 **Examples**
 
-* A captured public response exposes a stack trace. Confirm information disclosure and recommend a generic error response.
-* An alert on an admin route lacks response evidence. Keep it open and request the captured response and scan context.
-* Two records report the same rule and affected input. Group them and retain both evidence records.
+* [Public Stack Trace](references/example-public-stack-trace.md)
+* [Missing Response Evidence](references/example-missing-response-evidence.md)
+* [Duplicate Alerts](references/example-duplicate-alerts.md)

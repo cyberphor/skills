@@ -12,6 +12,6 @@ metadata:
 
 **Examples**
 
-* A known EICAR fixture is an expected test detection.
-* A permission error on an archive leaves a coverage gap.
-* A hash confirmed as malicious warrants escalation for containment.
+* [Expected EICAR Test Detection](references/example-eicar-test-detection.md)
+* [Archive Permission Error](references/example-archive-permission-error.md)
+* [Confirmed Malicious Hash](references/example-confirmed-malicious-hash.md)

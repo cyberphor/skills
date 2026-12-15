@@ -7,7 +7,7 @@ metadata:
 
 ## Headers
 
-Read the [complete Markdown document example](reference/example-complete-markdown-document.md) when a full document example would help.
+Read the [complete Markdown document example](references/example-complete-markdown-document.md) when a full document example would help.
 
 * Use atx-style headers only. 
 * Do not "close" headers with a trailing `#`. For example, use `## Header` instead of `## Header #`.

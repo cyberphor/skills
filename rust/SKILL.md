@@ -1,6 +1,7 @@
 ---
 name: rust
 description: Writes or updates Rust code in the user's preferred style. Use when asked to read, make, or update Rust code.
+compatibility: Requires a Rust toolchain with Cargo, rustfmt, and Clippy.
 metadata:
   author: Victor Fernandez III
 ---
@@ -15,3 +16,9 @@ metadata:
 * Start Boolean-returning functions with either `is_` or `has_`.
 * Annotate the type on the let binding, right after the variable name (`let request: Request = serde_json::from_str(&input)`), rather than on the function call with the turbofish (`serde_json::from_str::<Request>(&input)`), so a reader can see what the variable holds without reading to the end of the line.
 * Use descriptive names for functions and variables.
+
+## Examples
+
+* [Keep the binary entry point thin](references/example-thin-entrypoint.md)
+* [Make a parsed value's type visible](references/example-explicit-binding-type.md)
+* [Name a Boolean helper for its condition](references/example-boolean-predicate.md)

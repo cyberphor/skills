@@ -23,3 +23,9 @@ Keep this workflow read-only with respect to GitLab Work Items and repositories.
 ## Error Handling
 
 If you encounter any GitLab authentication errors while following these steps, stop what you are doing, report the error, and do not continue.
+
+## Examples
+
+* [Summarize issues closed in a date range](references/example-closed-issues.md)
+* [Summarize an epic and its child items](references/example-epic-status.md)
+* [Summarize updates across two projects](references/example-multiple-projects.md)

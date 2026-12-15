@@ -1,7 +1,7 @@
 ---
 name: state-machines
 description: Documents states, transitions, and invariants. Use when asked to describe or document the lifecycle of a domain entity.
-compatibility: Requires Python 3.9 or later.
+compatibility: The generator requires Cargo and Rust 1.89 or later. The first build may need network access to download dependencies.
 metadata:
   author: Victor Fernandez III
 ---
@@ -18,10 +18,10 @@ A state machine models a domain entity's lifecycle. It defines the entity's stat
 
 ## Documenting State Machines
 
-From the skill directory, run the [state machines script](scripts/state_machines.py). Pass a JSON array of state machines on standard input. Review the Markdown before saving it or merging it into the existing file.
+From the skill directory, run the [state machines generator](scripts/state-machines/Cargo.toml). Pass a JSON array of state machines on standard input. Review the Markdown before saving it or merging it into the existing file.
 
 ```bash
-python3 scripts/state_machines.py <<'JSON'
+cargo run --quiet --locked --manifest-path scripts/state-machines/Cargo.toml <<'JSON'
 [
   {
     "name": "Library Book Copy",

@@ -23,3 +23,9 @@ Keep this workflow read-only with respect to GitLab Work Items and repositories.
 ## Error Handling
 
 If you encounter any GitLab authentication errors while following these steps, stop what you are doing, report the error, and do not continue.
+
+## Examples
+
+* [Investigate a lint failure](references/example-lint-failure.md)
+* [Identify a runner timeout](references/example-runner-timeout.md)
+* [Trace a failed job's missing input artifact](references/example-job-artifact-input.md)

@@ -1,7 +1,7 @@
 ---
 name: first-principles
 description: Records the first principles that guide a project. Use when asked to identify or document a project's first principles.
-compatibility: Requires Python 3.9 or later.
+compatibility: The generator requires Cargo and Rust 1.89 or later. The first build may need network access to download dependencies.
 metadata:
   author: Victor Fernandez III
 ---
@@ -21,10 +21,10 @@ First principles distill topics into its essential facts and constraints. They h
 
 ## Documenting First Principles
 
-From the skill directory, run the [principles script](scripts/first_principles.py). Pass the principles and any open questions as JSON on standard input. Review the Markdown before saving it or merging it into the file.
+From the skill directory, run the [first principles generator](scripts/first-principles/Cargo.toml). Pass the principles and any open questions as JSON on standard input. Review the Markdown before saving it or merging it into the file.
 
 ```bash
-python3 scripts/first_principles.py <<'JSON'
+cargo run --quiet --locked --manifest-path scripts/first-principles/Cargo.toml <<'JSON'
 {
   "principles": ["A library lends individual physical copies."],
   "open_questions": ["Can a borrower renew an overdue loan?"]

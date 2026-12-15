@@ -34,3 +34,9 @@ metadata:
 ## Punctuation
 
 * Do not use semicolons.
+
+## Examples
+
+* [Give each step one instruction](references/example-one-instruction.md)
+* [Put a condition before an instruction](references/example-condition-first.md)
+* [Use one name for a control](references/example-consistent-control-name.md)

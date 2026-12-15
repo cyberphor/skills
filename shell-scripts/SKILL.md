@@ -1,6 +1,7 @@
 ---
 name: shell-scripts
 description: Creates, updates, and troubleshoots shell scripts. Use when asked to create, update, or troubleshoot shell scripts.
+compatibility: Syntax checks require a POSIX-compatible sh. Behavior checks use the target shells and utilities. Use ShellCheck when available.
 metadata:
   author: Victor Fernandez III
 ---
@@ -37,3 +38,9 @@ metadata:
 * Exercise the changed behavior with isolated fixtures under the target shells
 * Cover paths with spaces, empty inputs, command failures, cleanup, and exit statuses where applicable
 
+
+## Examples
+
+* [Preserve file paths containing spaces](references/example-path-with-spaces.md)
+* [Clean up private temporary files](references/example-private-scratch.md)
+* [Keep both command failures visible](references/example-pipeline-status.md)

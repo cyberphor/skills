@@ -13,6 +13,6 @@ metadata:
 
 **Examples**
 
-* Find production checkout lines that contain `error` with `{service="checkout", environment="prod"} |= "error"`.
-* Find JSON error entries with HTTP status 500 or higher with `{service="checkout"} | json | level="error" | status >= 500 | __error__=""`.
-* Count checkout lines containing `error` over the trailing five minutes with `sum(count_over_time({service="checkout"} |= "error" [5m]))`. [Metric queries](https://grafana.com/docs/loki/latest/query/metric_queries/).
+* [Find Production Checkout Errors](references/example-production-checkout-errors.md)
+* [Find Checkout Server Errors](references/example-checkout-server-errors.md)
+* [Count Checkout Errors](references/example-checkout-error-count.md)

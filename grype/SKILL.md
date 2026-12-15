@@ -13,6 +13,6 @@ metadata:
 
 **Examples**
 
-* If a fix is available for an exposed production image, prioritize the upgrade and redeployment.
-* If a finding in an isolated build image has no fix, track it and document exposure.
-* If a CPE match has uncertain package identity, mark it unverified and request artifact evidence.
+* [Exposed Image with an Available Fix](references/example-exposed-image-with-fix.md)
+* [Isolated Build Image without a Fix](references/example-isolated-build-image-without-fix.md)
+* [Uncertain CPE Match](references/example-uncertain-cpe-match.md)

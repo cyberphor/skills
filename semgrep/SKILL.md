@@ -13,6 +13,6 @@ metadata:
 
 **Examples**
 
-* Request data enters SQL text. Confirm the finding and recommend a parameterized query.
-* A match appears only in an unshipped fixture. Document the production scope.
-* The report references a sanitizer absent from the supplied code. Keep the finding open pending source review.
+* [Request Data in SQL](references/example-request-data-in-sql.md)
+* [Match in an Unshipped Fixture](references/example-match-in-unshipped-fixture.md)
+* [Missing Sanitizer Evidence](references/example-missing-sanitizer-evidence.md)

@@ -1,7 +1,7 @@
 ---
 name: uds-core-k8s-workload
 description: Troubleshoots Kubernetes workloads that integrate with UDS Core. Use when asked assess or troubleshoot Kubernetes workloads that integrate with UDS Core.
-compatibility: Requires network access to the  
+compatibility: Requires the UDS CLI (uds), access to the Zarf, Helm, and UDS package definitions, and network access and read permissions for the target Kubernetes cluster and deployment registry. DNS checks require access from the affected client.
 metadata:
   author: Victor Fernandez III
 ---
@@ -28,3 +28,9 @@ Do these checks before you investigate other possible causes. If you cannot comp
   * Compare the UDS Package service names, pod selectors, and ports with the deployed resources.
   * Test DNS resolution for each exposed application hostname from the affected client.
   * Compare the resolved IP addresses with the intended ingress IP addresses.
+
+## Examples
+
+* [Trace a pod image-pull failure](references/example-missing-package-image.md)
+* [Find a service selector mismatch](references/example-service-selector.md)
+* [Check an exposed hostname against ingress](references/example-ingress-dns.md)

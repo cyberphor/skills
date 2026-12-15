@@ -1,6 +1,7 @@
 ---
 name: go
 description: Writes or updates Go code in the user's preferred style. Use when asked to read, make, or update Go code.
+compatibility: Formatting and verification require the project's Go toolchain, including go and gofmt. Use Make when the project runs checks through a Makefile.
 metadata:
   author: Victor Fernandez III
 ---
@@ -27,22 +28,7 @@ Organize code into packages by responsibility. Keep all struct definitions in a 
 
 Collect every local variable into a single `var (...)` block at the top of the function, one per line, ordered alphabetically, types aligned via gofmt. Assign with `=` afterward rather than declaring inline with `:=` throughout the function body.
 
-```go
-package names
-
-import "strings"
-
-// Normalize trims a name and converts it to lowercase.
-func Normalize(name string) string {
-	var (
-		normalized string
-	)
-
-	normalized = strings.TrimSpace(name)
-
-	return strings.ToLower(normalized)
-}
-```
+See the [name normalization example](references/example-normalize-a-name.md).
 
 ## Error Handling
 
@@ -67,18 +53,9 @@ Use descriptive, spelled-out variable and function names, such as `configuration
 
 Give each logical step its own blank-line-separated paragraph. Precede non-obvious steps with a short sentence-case comment ending in a period that explains why, not just what. Give every exported function a doc comment in the form `// FuncName verb-phrases what it does.`
 
-## CLI Commands (Cobra)
+## CLI Commands
 
-Use Cobra for command-line tools instead of manually registering and parsing flags. Cobra is the preferred exception to the standard-library dependency default.
-
-Structure one subpackage per command group, each with a `cmd.go` declaring the parent command and registering child commands in `init()`, plus one file per leaf command.
-
-Per leaf command file:
-
-* A package-level `var (...)` block for flag-backed variables, named `<resource><FlagName>` in camelCase.
-* A second `var (...)` block declaring the `*cobra.Command` (`Use`, `Short`, `RunE`).
-* The `RunE` function named after the command (e.g. `getSystems`).
-* An `init()` that registers only that command's flags — subcommand registration belongs in the group's `cmd.go`.
+Use Cobra for command-line tools. Follow the [command structure and flag registration guidance](references/cli-commands.md) when adding or changing commands.
 
 ## Structs
 
@@ -97,13 +74,11 @@ Favor the standard library, with Cobra preferred for command-line tools. Use `ne
 
 ## Makefiles
 
-Read and apply `makefile` from the active skill catalog or [sibling skill](../makefile/SKILL.md) when creating or modifying a Makefile. Reuse it if already loaded.
-
-Include a root `Makefile` when creating a Go project. When changing a project, reuse its existing Makefile and align affected tasks with the `makefile` skill. Keep the `build` target name and prefer `go install -ldflags="-s -w" .` instead of `go build` for programs whose main package is in the module root. Use the actual main-package path when it lives elsewhere. Preserve required linker flags and artifact output contracts when installation would not satisfy them. Omit `run` targets and `go run` recipes by default. Expose applicable routine tasks such as `build`, `test`, `check`, and `format` using the repository's required tools. Include only tasks that apply to the project. Standalone snippets do not require a Makefile.
+For a Go project, follow the [Makefile guidance](references/makefiles.md) when creating or changing build, test, check, or format targets.
 
 ## Generic Examples
 
-Read the relevant example when implementing a [minimal entrypoint](reference/example-minimal-entrypoint.md), [shared tagged model](reference/example-shared-tagged-model.md), [application orchestration](reference/example-application-orchestration.md), or [standard HTTP integration](reference/example-standard-http-and-focused-helpers.md). Adapt the example to the project's behavior and configuration.
+Read the relevant example when implementing a [minimal entrypoint](references/example-minimal-entrypoint.md), [shared tagged model](references/example-shared-tagged-model.md), [application orchestration](references/example-application-orchestration.md), or [standard HTTP integration](references/example-standard-http-and-focused-helpers.md). Adapt the example to the project's behavior and configuration.
 
 ## Checklist
 

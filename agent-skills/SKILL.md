@@ -17,6 +17,8 @@ metadata:
 
 ## Body Content
 
+* If majority of a skill can be distilled into a CLI-based tool, ask the user if they would prefer the skill to just be a wrapper around a CLI-based tool to save time and money
+* Use Rust to write CLI-based tools specific to a skill
 * If there is a specification relevant to the skill, use it to inform how the skill's body content is organized (ex: the sections in the `markdown` skill were chosen based on the sections in [the original specification for Markdown](https://daringfireball.net/projects/markdown/syntax); the sections in the `python` skill were chosen based on the sections in [the Python standard library reference manual](https://docs.python.org/3/library/index.html))
 * Use fenced code blocks
 * Start fenced code blocks at the left margin, outside lists
@@ -44,7 +46,27 @@ metadata:
 **Scripts**  
 
 * The `scripts` directory is for providing scripts agents will run to execute the skill
+* Use the file layout below
+
+```text
+foo/
+└── scripts/
+    └── foofactory/
+        ├── .gitignore
+        ├── Cargo.lock
+        ├── Cargo.toml
+        ├── Makefile
+        └── src/
+            ├── lib.rs
+            └── main.rs
+```
 
 ## Validation
 
 * If installed, use the `skills-ref` tool to validate the skill's frontmatter
+
+## Examples
+
+* [Create a documentation skill](references/example-documentation-skill.md)
+* [Move examples and a template out of a skill body](references/example-progressive-disclosure.md)
+* [Package a skill-specific Rust CLI](references/example-rust-cli.md)

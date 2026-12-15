@@ -19,3 +19,9 @@ metadata:
 5. Flag tests that mock code that lives in this repo. Exception: wrappers around databases, APIs or other outside services.
 6. Report missing edge cases by name (ex: "no test for empty input").
 7. For each finding, give the file, line, rule broken and why. For missing edge cases, give the file and function that lack coverage.
+
+## Examples
+
+* [Find a timing-dependent test](references/example-nondeterministic-deadline.md)
+* [Find an assertion that misses the expected result](references/example-weak-assertion.md)
+* [Name a missing edge case](references/example-empty-input.md)
