@@ -46,6 +46,7 @@
 * Removed `bill` terminology from `domain-aggregates` and renamed its generator to `domain_aggregates.py`
 * Removed `bill` terminology from `state-machines` and renamed its generator to `state_machines.py`
 * Updated skill references to use the new names, including `technical-writing`
+* Consolidated the `shell-scripts` guidance into one bulleted list
 
 ### Removed
 * Removed the `domain-modeling` skill
