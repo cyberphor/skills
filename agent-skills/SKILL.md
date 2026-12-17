@@ -10,10 +10,10 @@ metadata:
 * Use the subject of the skill as the name of the skill, but do not include verbs
 * Good examples of skill names: go, rust, mermaid-diagrams, owsap-zap
 * Bad examples of skill names: write-go, how-to-create-mermaid-diagrams, zap (not specific enough)
-* For the description field, use words that either describe the lifecycle of the object within a given skill (e.g., `create`, `update`, and `delete`) or actions that can be performed against it (e.g., `read`)
-* Good examples of the description field: `Use when asked to create Python code`, `Use when asked to read or summarize group chats`
-* Split descriptions into two sentences: use the first sentence to describe, in present tense, what the skill does (e.g., `Writes Python code.`) and use the second sentence to describe when to invoke the skill (e.g., `Use when asked to read, create, or update Python code.`)
-* Use the `compatibility` field to identify the tools, network access, credentials, and/or permissions required to execute the skill
+* For the description field, use words that either describe the lifecycle of the object within a given skill (e.g., `create`, `update`, and `delete`) or actions that can be performed against it (e.g., `review`)
+* Good examples of the description field: `Use when asked to create Python code`, `Use when asked to review or summarize group chats`
+* Split descriptions into two sentences: use the first sentence to describe, in present tense, what the skill does (e.g., `Writes Python code`) and use the second sentence to describe when to invoke the skill (e.g., `Use when asked to create, review, or update Python code`)
+* In the `compatibility` field, list only the required tools, permissions, credentials, network routes, and domain names you can identify explicitly
 
 ## Body Content
 
@@ -24,6 +24,7 @@ metadata:
 * Start fenced code blocks at the left margin, outside lists
 * Preserve the indentation required by the code itself
 * Include three examples that show how to apply the skill
+* Avoid punctuation at the end of sentences in unordered lists to help reduce the number of tokens consumed by the agent using the skill
 
 ## Progressive Disclosure
 
@@ -51,7 +52,7 @@ metadata:
 ```text
 foo/
 └── scripts/
-    └── foofactory/
+    └── foo-factory/
         ├── .gitignore
         ├── Cargo.lock
         ├── Cargo.toml

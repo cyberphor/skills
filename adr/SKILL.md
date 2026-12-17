@@ -14,7 +14,7 @@ Check if the tools listed below are installed. If any of them are not installed,
 * `make`
 * `rustc`
 
-## Creating an ADR
+## Creating
 
 1. Check if `adrfactory` is installed. If it is not, run `make` in the skill's [scripts/adrfactory](./scripts/adrfactory/Makefile) directory.
 2. Check for existing ADRs to verify the decision has not been documented before. 

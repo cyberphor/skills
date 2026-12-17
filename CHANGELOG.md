@@ -2,6 +2,7 @@
 
 ## 0.1.11
 ### Added
+* Added the `agents-readme` skill with the `agents-readme-factory` command, a project review checklist, and sample `AGENTS.md` files for an app, a collection of Terraform modules, and a custom evaluation harness
 * Added a runnable Rust Hello World CLI example to `agent-skills`
 * Added the `codex-subagents` skill with steps to install and run `agentfactory`
 * Added the `agentfactory` Cargo package and Makefile to build and install the project-scoped Codex agent generator
@@ -34,6 +35,7 @@
 * Renamed `write-agent-skill` to `agent-skills` and allowed skill names to start with other action verbs
 * Required three examples when creating a skill with `agent-skills` and documented when to use `references/` and `assets/`
 * Renamed `write-text` to `technical-writing`
+* Added a preference for bullets without end punctuation to `technical-writing` and applied it to the skill’s guidance
 * Renamed `fix-github-workflow` to `github-actions` and `fix-gitlab-pipeline` to `gitlab-cicd`
 * Updated `github-actions` to permit approved pushes for CI verification when the local environment blocks tests
 * Renamed `write-dockerfile` to `dockerfiles`, `write-go-code` to `go`, `write-rust` to `rust`, and `write-python-code` to `python`
