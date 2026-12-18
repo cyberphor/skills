@@ -20,6 +20,8 @@
 * Added the `zensical` skill with Finch-style User Guide and Developer Guide navigation
 * Added the `shell-scripts` skill for writing, reviewing, and validating POSIX shell scripts
 * Added the `github-issues` skill for finding, summarizing, and managing GitHub issues
+* Added the `github-pull-requests` skill for creating, reviewing, and updating GitHub pull requests
+* Added the `gitlab-merge-requests` skill for creating, reviewing, and updating GitLab merge requests
 * Added the `adr` skill and `adrfactory` to generate numbered records with questions under Decision, Context, Consequences, and Status. Output defaults to `.adr/` and accepts `--output-dir`.
 * Named new ADR files with a four-digit number and a hyphenated title, such as `0001-source-storage.md`
 * Added generated ADR examples for a container image, a pipeline, and a Terraform module
@@ -27,6 +29,7 @@
 * Added worked examples to 19 skills and moved nine skills' inline examples into separate reference files
 
 ### Changed
+* Split the `github-issues` guidance into separate sections for creating, reviewing, and updating issues
 * Required separate answers about benefits, costs, and risk. ADR numbering now uses the `NNNN-title.md` filename format.
 * Removed the `.adrfactory.lock` file from ADR creation while retaining automatic numbering
 * Updated `agentfactory` to list the installed skills supplied through `--skill` in the generated developer instructions
