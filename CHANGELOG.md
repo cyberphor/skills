@@ -2,7 +2,7 @@
 
 ## 0.1.11
 ### Added
-* Added the `agents-readme` skill with the `agents-readme-factory` command, a project review checklist, and sample `AGENTS.md` files for an app, a collection of Terraform modules, and a custom evaluation harness
+* Added `system-definitions`, `metric-definitions`, `baselines`, `benchmarks`, `success-standards`, `empirical-studies`, `evaluation-protocols`, and `evaluation-results` with worked examples for search, checkout, and builds
 * Added a runnable Rust Hello World CLI example to `agent-skills`
 * Added the `codex-subagents` skill with steps to install and run `agentfactory`
 * Added the `agentfactory` Cargo package and Makefile to build and install the project-scoped Codex agent generator
@@ -60,6 +60,7 @@
 * Formatted `agent-skills` guidance as bullets without ending periods
 
 ### Removed
+* Removed the `agents-readme` skill and its `agents-readme-factory` command
 * Removed the `domain-modeling` skill
 * Removed the `github-actions-workflow` skill, published as `write-github-actions-workflow` in 0.1.10
 * Removed the top-level `How to` headings from 24 skills

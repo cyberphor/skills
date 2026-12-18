@@ -1,16 +1,13 @@
 ---
 name: python
-description: Writes or updates Python source, tests, and code examples in the user's concise, explicit style. Use when asked to create or update Python modules, services, parsers, or automation, including Python changes within a larger task.
-compatibility: Running checks requires the project's Python interpreter and configured tools. Prefer uv for dependency and environment management unless the project uses another tool.
+description: Creates, reviews, and/or updates Python code. Use when asked to create, review, and/or update Python code.
 metadata:
   author: Victor Fernandez III
 ---
 
-Use this skill to produce Python that is explicit, readable, typed, and operationally simple.
+## Package Management
 
-## Prose
-
-Read and apply `technical-writing` from the active skill catalog or [sibling skill](../technical-writing/SKILL.md) when drafting or revising READMEs, documentation, command help, explanatory comments, or docstrings. Reuse it if already loaded. Preserve Python comment and docstring formats and the code conventions below.
+* Use `uv` for project management
 
 ## Precedence
 
