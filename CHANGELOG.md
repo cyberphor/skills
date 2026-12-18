@@ -29,6 +29,11 @@
 * Added worked examples to 19 skills and moved nine skills' inline examples into separate reference files
 
 ### Changed
+* Updated `github-actions` to use the most recent failed workflow run only when the user specifies no run
+* Clarified that direct requests to fix or resolve a failure authorize `github-actions` to select and implement a repair
+* Clarified which steps `github-actions` can take when users request a commit, a push, or a pull request
+* Updated `github-actions` to use repository documentation or workflow checks for verification when a repository has no Makefile
+* Removed the personal access token requirement from `github-actions` and limited authentication and permission failures to the affected operation
 * Split the `github-issues` guidance into separate sections for creating, reviewing, and updating issues
 * Required separate answers about benefits, costs, and risk. ADR numbering now uses the `NNNN-title.md` filename format.
 * Removed the `.adrfactory.lock` file from ADR creation while retaining automatic numbering
