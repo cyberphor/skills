@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Empirical Studies
-
 ## Design the study
 
 1. State the research question. Identify the population, intervention, comparison, and outcome.

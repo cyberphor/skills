@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Metric Definitions
-
 A metric definition states exactly what is measured, how it is calculated, and which evidence supports it.
 
 * Identify the decision or outcome the metric must inform

@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Benchmarks
-
 A benchmark is a reference used to compare or estimate performance. It can come from prior operation, a comparable system, a published source, or a controlled test. Document why the reference fits the comparison.
 
 * Identify the decision or question the comparison must support

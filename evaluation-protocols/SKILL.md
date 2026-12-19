@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Evaluation Protocols
-
 An evaluation protocol states how to collect and assess evidence so another person can repeat the evaluation.
 
 * Identify the decision the evaluation must support and the metric definitions and standards it uses

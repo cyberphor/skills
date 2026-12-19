@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Baselines
-
 A baseline records observed values under stated operating conditions. Use the metric definition to identify what to measure. A baseline describes an observation and does not set an acceptable result.
 
 * Confirm the metric definition, source, unit, population, formula, and reporting period

@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Success Standards
-
 1. Identify the outcome or capability that the developer wants to assess.
 2. Select the [metric definition](../metric-definitions/SKILL.md) that measures it. Confirm the population, unit, calculation, and reporting period.
 3. Ask the developer which results are acceptable and what happens if the system misses the target.

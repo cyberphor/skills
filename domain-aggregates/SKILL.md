@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Domain Aggregates
-
 An aggregate is a group of domain objects that the system changes as one unit to preserve business rules.
 
 * Update the project's existing aggregate documentation or create `AGGREGATES.md`.

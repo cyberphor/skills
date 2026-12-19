@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Technical Writing
-
 ## Language
 
 * Follow ASD-STE100 Simplified Technical English, Issue 9

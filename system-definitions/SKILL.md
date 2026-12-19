@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# System Definitions
-
 A system definition states why a system exists, what outcomes it must produce, and what capabilities it needs.
 
 * Identify the system and its boundary

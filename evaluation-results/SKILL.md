@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Evaluation Results
-
 * Confirm the approved protocol version, metric definition, and standard
 * Collect evidence for the exact period and source named by the protocol
 * Validate source coverage, record eligibility, duplicates, exclusions, and required fields

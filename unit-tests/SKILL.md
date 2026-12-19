@@ -5,8 +5,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# Reviewing Unit Tests
-
 1. Identify the languages used in the project.
 2. For each language, check for unit tests.
 3. If a language has no unit tests, report it and skip that language.

@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# First Principles
-
 First principles distill topics into its essential facts and constraints. They help define problems, form hypotheses, derive requirements, and evaluate solutions.
 
 * Ask the user to define the topic and its scope. Ask one question at a time.

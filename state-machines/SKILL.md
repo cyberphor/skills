@@ -6,8 +6,6 @@ metadata:
   author: Victor Fernandez III
 ---
 
-# State Machines
-
 A state machine models a domain entity's lifecycle. It defines the entity's states and the events and conditions that govern each transition.
 
 * Update the project's existing state machine documentation or create `STATE-MACHINES.md`.
