@@ -1,0 +1,9 @@
+[package]
+name = "watson"
+version = "0.1.0"
+edition = "2021"
+description = "Track security finding triage, evidence, and risk decisions"
+
+[[bin]]
+name = "watson"
+path = "src/main.rs"

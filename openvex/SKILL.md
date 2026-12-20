@@ -1,6 +1,6 @@
 ---
 name: openvex
-description: Creates, reviews, and updates OpenVEX statements. Use when you encounter vulnerabilities or when you are asked to create, review, or update OpenVEX statements. 
+description: Creates, reviews, and updates OpenVEX statements. Use you are asked to create, review, or update OpenVEX statements. 
 compatibility: Requires `vexctl`, vulnerability evidence, and product evidence.
 metadata:
   author: Victor Fernandez III
@@ -26,10 +26,6 @@ metadata:
 2. Update only statements supported by new evidence
 3. Increment the document `version` and set the document `timestamp`; preserve the effective timestamps of unchanged statements
 4. Validate the revised document and check how the intended consumer interprets it
-
-## Deleting OpenVEX statements
-
-Remove a statement only when the product or vulnerability is out of scope and the document owner confirms removal. Increment the document version and timestamp, then validate the document
 
 **Example**
 

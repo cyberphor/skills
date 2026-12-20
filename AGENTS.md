@@ -1,5 +1,5 @@
 * Update `CHANGELOG.md` when making changes to any of the skills in this repository.
-* Add changes to an explicit current or next planned release section in `CHANGELOG.md`.
+* Update [`CHANGELOG.md`](CHANGELOG.md) when making changes to the skills. If you don't know what release you are contributing to, see if the latest release in the [`CHANGELOG.md`](CHANGELOG.md) is published. If it is not, that may indicate you are helping with a new release that will be based the `main` branch. If you are working on a feature branch, it is safe to assume that feature branch will be merged to `main` before the release is published. If it's easier to just ask the requester instead of picking or inventing one, do that. When you update software, identify its previous version and its new version in changelog entry.
 * Never modify a published or tagged release section.
 * If the planned version is unknown or no next-release section exists, ask the user instead of selecting a version or editing the latest released section.
 * Do not add read-only activity or changes made outside this repository to `CHANGELOG.md`.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.12
+### Added
+* Added the `security-findings` skill with evidence-based creation, review, and update guidance
+
+### Changed
+* Removed deletion guidance from `openvex` and `security-findings`
+
 ## 0.1.11
 ### Added
 * Added authoring and review guidance to the `openvex` skill
