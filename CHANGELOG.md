@@ -1,13 +1,17 @@
 # Changelog
 
-## 0.1.12
+## [0.1.13] - 2026-12-20
+### Changed
+* Added a glossary to `security-findings`
+
+## [0.1.12] - 2026-12-20
 ### Added
 * Added the `security-findings` skill with evidence-based creation, review, and update guidance
 
 ### Changed
 * Removed deletion guidance from `openvex` and `security-findings`
 
-## 0.1.11
+## [0.1.11] - 2026-12-20
 ### Added
 * Added authoring and review guidance to the `openvex` skill
 * Added the `journal-articles` skill with one folder per article for the Markdown manuscript and LaTeX template, including the Cyber Defense Review template
@@ -85,7 +89,7 @@
 * Removed the `github-actions-workflow` skill, published as `write-github-actions-workflow` in 0.1.10
 * Removed the top-level `How to` headings from 24 skills
 
-## [0.1.10]
+## [0.1.10] - 2026-12-03
 ### Added
 * Added the `fix-wsl-port-forwarding` skill for restoring Windows localhost access to services in WSL
 * Added the `fix-vscode-web-access` skill for opening a local VS Code workspace in a browser
@@ -186,6 +190,10 @@
 ### Added
 - Added `write-go` skill
 
+[0.1.14]: https://github.com/cyberphor/skills/releases/tag/0.1.14
+[0.1.13]: https://github.com/cyberphor/skills/releases/tag/0.1.13
+[0.1.12]: https://github.com/cyberphor/skills/releases/tag/0.1.12
+[0.1.11]: https://github.com/cyberphor/skills/releases/tag/0.1.11
 [0.1.10]: https://github.com/cyberphor/skills/releases/tag/0.1.10
 [0.1.9]: https://github.com/cyberphor/skills/releases/tag/0.1.9
 [0.1.8]: https://github.com/cyberphor/skills/releases/tag/0.1.8
