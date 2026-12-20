@@ -4,6 +4,9 @@
 ### Changed
 * Added a glossary to `security-findings`
 
+### Removed
+* Removed `vics-glossary`
+
 ## [0.1.12] - 2026-12-20
 ### Added
 * Added the `security-findings` skill with evidence-based creation, review, and update guidance
