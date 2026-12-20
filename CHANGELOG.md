@@ -2,6 +2,7 @@
 
 ## 0.1.11
 ### Added
+* Added authoring and review guidance to the `openvex` skill
 * Added the `journal-articles` skill with one folder per article for the Markdown manuscript and LaTeX template, including the Cyber Defense Review template
 * Added `system-definitions`, `metric-definitions`, `baselines`, `benchmarks`, `success-standards`, `empirical-studies`, `evaluation-protocols`, and `evaluation-results` with worked examples for search, checkout, and builds
 * Added the `codex-subagents` skill with steps to install and run `agentfactory`

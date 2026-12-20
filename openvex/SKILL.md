@@ -1,34 +1,36 @@
 ---
 name: openvex
-description: Writes and reviews OpenVEX JSON-LD documents for specific software artifacts and vulnerabilities. Use when asked to create, update, or validate OpenVEX statements.
-compatibility: Requires artifact and vulnerability evidence. Use an OpenVEX validator and the intended consumer when available.
+description: Creates, reviews, and updates OpenVEX statements. Use when you encounter vulnerabilities or when you are asked to create, review, or update OpenVEX statements. 
+compatibility: Requires `vexctl`, vulnerability evidence, and product evidence.
 metadata:
   author: Victor Fernandez III
 ---
 
-OpenVEX records a vulnerability's status for a specific product. Use the specification version that the intended consumer supports. [OpenVEX specification](https://github.com/openvex/spec/blob/main/OPENVEX-SPEC.md).
+## Creating OpenVEX statements
 
-## Evidence and Status
+* Use `vexctl` to create OpenVEX statements
+* When setting the status of an OpenVEX statement to `not_affected`, always include an argument for both the `justification` and `impact_statement` fields
+* Arguments for the `impact_statement` field must compare the identity and network access available against what is required to exploit the vulnerability
 
-Bind each statement to the exact artifact using a versioned package URL or image digest. Set `vulnerability.name` to the advisory identifier. Add known aliases and relevant `subcomponents` when they help the consumer match the finding.
+## Reviewing OpenVEX statements
 
-Choose `status` from evidence for that artifact.
+1. Check that the document parses and follows the OpenVEX specification
+2. Confirm each vulnerability identifier and product identifier match the evidence and intended artifact
+3. Check each status and any justification, action, impact, or status notes against the evidence
+4. If available, run `vexctl validate vex.json` and resolve reported errors. Review warnings against the [vexctl validation guidance](https://github.com/openvex/vexctl#validating-documents)
+5. Confirm the intended consumer matches the artifact and vulnerability and interprets the status as intended
 
-* Use `affected` when the vulnerability affects the product. Add an `action_statement` with remediation or mitigation.
-* Use `fixed` when evidence confirms the exact artifact contains the fix.
-* Use `not_affected` when evidence shows why the product is unaffected. Prefer a specification-defined `justification`. Supply an `impact_statement` if you omit `justification`.
-* Use `under_investigation` when applicability remains unresolved.
+## Updating OpenVEX statements
 
-Record supporting evidence and relevant deployment conditions in `status_notes`.
+1. Preserve statements outside the requested scope
+2. Update only statements supported by new evidence
+3. Increment the document `version` and set the document `timestamp`; preserve the effective timestamps of unchanged statements
+4. Validate the revised document and check how the intended consumer interprets it
 
-## Authoring and Verification
+## Deleting OpenVEX statements
 
-1. Write UTF-8 JSON-LD with `@context`, `@id`, `author`, `timestamp`, `version`, and `statements`. When updating a document, increment `version` and preserve the effective timestamps of unchanged statements.
-2. If the installed version supports it, run `vexctl validate vex.json`. Review its errors and warnings. [vexctl validation](https://github.com/openvex/vexctl#validating-documents).
-3. Check that the intended consumer matches the artifact and vulnerability and interprets the status as intended.
+Remove a statement only when the product or vulnerability is out of scope and the document owner confirms removal. Increment the document version and timestamp, then validate the document
 
-**Examples**
+**Example**
 
-* [Component Not Present](references/example-component-not-present.md)
-* [Vendor Fix](references/example-vendor-fix.md)
-* [Backport Under Investigation](references/example-backport-under-investigation.md)
+For a component absent from an artifact, use `not_affected` with a `vulnerable_code_not_present` justification and record the artifact inspection in `status_notes`. Do not use `fixed` unless the identified artifact contains the fix
