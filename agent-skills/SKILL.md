@@ -46,6 +46,7 @@ metadata:
 **Scripts**  
 
 * The `scripts` directory is for providing tools agents will run to execute the skill
+* Ensure there is a .gitignore scoped to any tools created for the skill
 * Use the file layout below
 
 ```text
