@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.1.14] - 2026-12-22
+### Added
+* Added the `hadolint` skill for linting Dockerfiles with a default severity of `warning`
+* Added the `marp` skill with a starter deck and instructions for HTML, PDF, PowerPoint, and image exports
+* Added the `sboms` and `syft` skills for creating and updating software bills of materials (SBOMs) with CycloneDX JSON as the default format
+* Added the `trufflehog` skill for detecting credentials and failing scans on any finding
+
+### Changed
+* Expanded `adr` to cover reviews and proposed corrections
+* Replaced report triage in `clamav`, `grype`, and `semgrep` with prerequisite checks and scan failure criteria
+* Updated `dockerfiles` to limit base images to Alpine, BusyBox, and Debian and require numeric user IDs and `EXPOSE` for listening services
+* Updated `dockerfiles` to prohibit comments and allow only explicitly requested OCI-defined labels and annotations
+* Updated `dockerfiles` to require Hadolint checks and scans with ClamAV, Grype, Semgrep, and TruffleHog
+* Updated `grype` to scan only SBOMs, create one when needed, and use `medium` as the default severity
+* Updated `semgrep` to use `auto` as the default configuration
+
+### Removed
+* Removed build and runtime verification guidance from `dockerfiles`
+* Removed 12 examples from `clamav`, `dockerfiles`, `grype`, and `semgrep`
+
 ## [0.1.13] - 2026-12-20
 ### Changed
 * Added a glossary to `security-findings`
