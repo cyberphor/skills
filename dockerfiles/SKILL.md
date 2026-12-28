@@ -18,6 +18,7 @@ metadata:
 * Scan the Dockerfile's dependencies using Grype
 * Always use a numeric user ID in the `USER` instruction
 * If the container produced by the Dockerfile will run any services that listen for network connections, annotate them using the `EXPOSE` instruction
+* Do `&&\`, don't do `&& \`
 
 ## Reviewing Dockerfiles
 

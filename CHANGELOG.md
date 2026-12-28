@@ -15,6 +15,7 @@
 * Updated `dockerfiles` to require Hadolint checks and scans with ClamAV, Grype, Semgrep, and TruffleHog
 * Updated `grype` to scan only SBOMs, create one when needed, and use `medium` as the default severity
 * Updated `semgrep` to use `auto` as the default configuration
+* Renamed `makefile` to `makefiles`
 
 ### Removed
 * Removed build and runtime verification guidance from `dockerfiles`
