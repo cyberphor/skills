@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.1.15] - 2026-12-31
+### Updated
+* Updated `dockerfiles` skill based on deathlabs evaluations performed using deathlabs' `review-dockerfiles` benchmark (0.3.0)
+
 ## [0.1.14] - 2026-12-22
 ### Added
 * Added the `hadolint` skill for linting Dockerfiles with a default severity of `warning`
